@@ -7,7 +7,12 @@ authors = [
     { name = "Aman Sahu", email = "amansahu3369@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4",
+    "questionary>=2.1.1",
+    "rich>=15.0.0",
+    "sqlite-utils>=4.2.1",
+]
 
 [project.scripts]
 expense-tracker = "expense_tracker:main"
@@ -16,9 +21,21 @@ expense-tracker = "expense_tracker:main"
 requires = ["uv_build>=0.13.9,<0.14.0"]
 build-backend = "uv_build"
 
-[tool.pyright]
-extraPaths = ["src"]
 
+# Python type checking
 [tool.basedpyright]
 extraPaths = ["src"]
+typeCheckingMode = "strict"
 
+
+# Ruff linting
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

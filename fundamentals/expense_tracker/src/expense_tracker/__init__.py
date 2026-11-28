@@ -1,2 +1,5 @@
+from expense_tracker.cli.app import run_app
+
+
 def main() -> None:
-    print("Hello from expense-tracker!")
+    run_app()
